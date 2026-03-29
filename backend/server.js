@@ -1,7 +1,15 @@
 require('dotenv').config();
 
+// Generate JWT_SECRET if not set (production safety)
+if (!process.env.JWT_SECRET) {
+  process.env.JWT_SECRET = require('crypto').randomBytes(32).toString('hex');
+  console.log('JWT_SECRET auto-generated (set JWT_SECRET env var in production)');
+}
+
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
+const fs = require('fs');
 
 const authRoutes = require('./routes/auth');
 const usersRoutes = require('./routes/users');
@@ -10,10 +18,20 @@ const servicesRoutes = require('./routes/services');
 const categoriesRoutes = require('./routes/categories');
 const salesRoutes = require('./routes/sales');
 
-const path = require('path');
-
 const app = express();
 const PORT = process.env.PORT || 3001;
+
+// Auto-seed on first run if database has no users
+try {
+  const db = require('./db/database');
+  const userCount = db.prepare('SELECT COUNT(*) as count FROM users').get();
+  if (userCount.count === 0) {
+    console.log('Base de donnees vide, initialisation des donnees...');
+    require('child_process').execSync('node seed.js', { cwd: __dirname, stdio: 'inherit' });
+  }
+} catch (e) {
+  console.log('Auto-seed skipped:', e.message);
+}
 
 // Middleware
 app.use(cors());
