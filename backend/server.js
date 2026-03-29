@@ -10,6 +10,8 @@ const servicesRoutes = require('./routes/services');
 const categoriesRoutes = require('./routes/categories');
 const salesRoutes = require('./routes/sales');
 
+const path = require('path');
+
 const app = express();
 const PORT = process.env.PORT || 3001;
 
@@ -28,6 +30,14 @@ app.use('/api/sales', salesRoutes);
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', currency: 'CHF', vat_standard: 8.1, vat_reduced: 2.6 });
+});
+
+// Serve frontend in production
+const frontendDist = path.join(__dirname, '..', 'frontend', 'dist');
+app.use(express.static(frontendDist));
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api')) return next();
+  res.sendFile(path.join(frontendDist, 'index.html'));
 });
 
 // Error handling middleware

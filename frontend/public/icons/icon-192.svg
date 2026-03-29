@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="38.400000000000006" fill="#4f46e5"/>
+  <g transform="translate(96, 96)" fill="none" stroke="white" stroke-width="7.68" stroke-linecap="round">
+    <!-- Scissors icon -->
+    <circle cx="-16.8" cy="-10.08" r="18.816000000000003" fill="none"/>
+    <circle cx="16.8" cy="-10.08" r="18.816000000000003" fill="none"/>
+    <line x1="-5.376" y1="5.376" x2="23.52" y2="36.96000000000001"/>
+    <line x1="5.376" y1="5.376" x2="-23.52" y2="36.96000000000001"/>
+  </g>
+  <text x="96" y="168.96" font-family="Arial, sans-serif" font-size="19.200000000000003" font-weight="bold" fill="white" text-anchor="middle">CHF</text>
+</svg>

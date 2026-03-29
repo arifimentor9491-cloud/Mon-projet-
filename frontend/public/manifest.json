@@ -1,0 +1,27 @@
+{
+  "name": "SalonCaisse - Gestion de caisse",
+  "short_name": "SalonCaisse",
+  "description": "Application de caisse enregistreuse pour salon de coiffure - Normes suisses",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "orientation": "any",
+  "lang": "fr-CH",
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "finance"],
+  "screenshots": []
+}
